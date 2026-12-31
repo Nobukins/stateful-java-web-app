@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.lang.management.ManagementFactory;
 import java.lang.management.RuntimeMXBean;
-import java.util.Map;
 import java.util.Date;
 
 import javax.servlet.ServletConfig;
@@ -92,31 +91,6 @@ public class TrackerServlet extends HttpServlet {
         out.println("Session Last Access Time = " + new Date(session.getLastAccessedTime())
                 + "<br>");
         out.println("Your IP Address = " + request.getRemoteAddr() + "<br>");
-
-        StringBuffer buffer = new StringBuffer();
-        buffer.append("<br>");
-        buffer.append("<hr>");
-        buffer.append("<br><br><br>");
-
-        Map<String, String> env = System.getenv();
-        for (String envName : env.keySet()) {
-            if (envName.startsWith("WEBSITE")) {
-                buffer.append(String.format("%s = %s%n",
-                        envName,
-                        env.get(envName)));
-                buffer.append("<br>");
-            }
-        }
-
-        /**
-         * WEBSITE_INSTANCE_ID = 33037ab24fcfe9052fca7b7786dc73bd9e70878172511068a5b343b2afee0f8b
-         * WEBSITE_OWNER_NAME = 343129b6-cc9a-49f8-8b05-fbebbc594bd1+e2e-java-se-WestUSwebspace
-         * WEBSITE_RESOURCE_GROUP = e2e-java-se
-         * WEBSITE_ROLE_INSTANCE_ID = 0
-         * WEBSITE_SITE_NAME = spring-todo-app
-         */
-
-        out.println(buffer.toString());
 
         RuntimeMXBean runtime = ManagementFactory.getRuntimeMXBean();
 
